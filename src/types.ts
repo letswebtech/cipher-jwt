@@ -20,6 +20,10 @@ export interface SignOptions {
   jwtid?: string;
   header?: Record<string, any>;
   keyid?: string;
+  lockSubject?: boolean;
+  subjectModel?: string;
+  autoJwtid?: boolean;
+  customClaims?: Record<string, any>;
 }
 
 export interface VerifyOptions {
@@ -32,10 +36,32 @@ export interface VerifyOptions {
   ignoreNotBefore?: boolean;
   clockTimestamp?: number;
   complete?: boolean;
+  requiredClaims?: string[];
+  blacklist?: boolean;
+  blacklistGracePeriod?: number;
+  subjectModel?: string;
+  keyResolver?: (kid?: string) => any;
+  sliding?: boolean;
+  slidingTtl?: string | number;
 }
 
 export interface DecodeOptions {
   complete?: boolean;
+}
+
+export interface RefreshOptions extends Omit<SignOptions, 'issuer' | 'subject' | 'audience'>, Omit<VerifyOptions, 'issuer' | 'subject' | 'audience'> {
+  issuer?: string | string[];
+  subject?: string;
+  audience?: string | string[];
+  forceForever?: boolean;
+  resetClaims?: boolean;
+  persistentClaims?: string[];
+  refreshTtl?: number | null;
+  customClaims?: Record<string, any>;
+}
+
+export interface InvalidateOptions extends VerifyOptions {
+  forceForever?: boolean;
 }
 
 export interface CompleteToken {

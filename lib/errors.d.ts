@@ -12,4 +12,5 @@ export declare const Errors: {
     readonly MISSING_SECRET: "MISSING_SECRET";
     readonly INVALID_PAYLOAD: "INVALID_PAYLOAD";
     readonly INVALID_CLAIM: "INVALID_CLAIM";
+    readonly TOKEN_BLACKLISTED: "TOKEN_BLACKLISTED";
 };

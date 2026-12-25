@@ -1,8 +1,11 @@
 {
-  "name": "ahmedjwt",
+  "name": "cipher-jwt",
   "version": "2.0.0",
-  "description": "A small, zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types.",
+  "description": "A zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types, inspired by Tymon JWT.",
   "main": "lib/index.js",
+  "bin": {
+    "cipher-jwt-keygen": "bin/cipher-jwt-keygen.js"
+  },
   "types": "lib/index.d.ts",
   "exports": {
     ".": {
@@ -24,7 +27,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/letswebtech/ahmedJWT.git"
+    "url": "git+https://github.com/letswebtech/cipher-jwt.git"
   },
   "keywords": [
     "jwt",

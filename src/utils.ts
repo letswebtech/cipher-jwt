@@ -36,3 +36,14 @@ export function safeEqual(a: Buffer, b: Buffer): boolean {
   const crypto = require('crypto');
   return crypto.timingSafeEqual(a, b);
 }
+
+export function generateJwtId(): string {
+  const crypto = require('crypto');
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return crypto.randomBytes(16).toString('hex');
+}
+
+export function sha1(value: string): string {
+  const crypto = require('crypto');
+  return crypto.createHash('sha1').update(value, 'utf8').digest('hex');
+}
