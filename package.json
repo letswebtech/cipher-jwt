@@ -1,6 +1,6 @@
 {
   "name": "cipher-jwt",
-  "version": "2.0.4",
+  "version": "2.0.3",
   "description": "A zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types, inspired by Tymon JWT.",
   "main": "lib/index.js",
   "bin": {
