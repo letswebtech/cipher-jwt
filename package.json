@@ -25,6 +25,10 @@
     "test": "npm run build && node --test tests/*.test.js",
     "prepublishOnly": "npm run build && npm test"
   },
+  "homepage": "https://github.com/letswebtech/cipher-jwt#readme",
+  "bugs": {
+    "url": "https://github.com/letswebtech/cipher-jwt/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/letswebtech/cipher-jwt.git"

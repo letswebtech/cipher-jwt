@@ -8,6 +8,27 @@ A zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types
 
 Inspired by [Tymon's jwt-auth](https://github.com/tymondesigns/jwt-auth).
 
+## Why cipher-jwt
+
+- Zero runtime dependencies. Only Node.js built-ins.
+- TypeScript types included.
+- HS256/384/512, RS256/384/512, ES256/384/512, and EdDSA.
+- Refresh tokens, blacklist, required claims, persistent claims, lock subject.
+- JWKS fetching helpers and Express-style middleware.
+- CLI key generator: `npx cipher-jwt-keygen`.
+- Sync and async APIs.
+
+## Compared to jsonwebtoken
+
+| Feature | cipher-jwt | jsonwebtoken |
+|---|---|---|
+| Runtime dependencies | 0 | several |
+| TypeScript types | built in | @types |
+| Refresh + blacklist | built in | no |
+| JWKS helpers | built in | no |
+| Middleware | built in | separate |
+| CLI keygen | built in | no |
+
 ## Install
 
 ```bash
@@ -112,6 +133,11 @@ setDefaultGracePeriod(5);
 
 All errors are instances of `AhJwtError` with a `code` property:
 `INVALID_TOKEN`, `INVALID_SIGNATURE`, `TOKEN_EXPIRED`, `TOKEN_NOT_BEFORE`, `INVALID_ALGORITHM`, `INVALID_SECRET`, `MISSING_SECRET`, `INVALID_PAYLOAD`, `INVALID_CLAIM`, `TOKEN_BLACKLISTED`.
+
+## Support
+
+Found a bug or have an idea? Open an issue at
+https://github.com/letswebtech/cipher-jwt/issues. A star on GitHub helps others find the package.
 
 ## License
 
