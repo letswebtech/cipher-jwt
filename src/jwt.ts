@@ -371,7 +371,7 @@ export function verify<TPayload = any>(token: string, secretOrKey: any, options:
   const required = options.requiredClaims;
   if (Array.isArray(required)) {
     for (const c of required) {
-      if (payload == null || typeof payload !== 'object' || payload[c] == null) {
+      if (payload == null || typeof payload !== 'object' || !Object.prototype.hasOwnProperty.call(payload, c) || payload[c] === undefined) {
         throw new AhJwtError(Errors.INVALID_CLAIM, `Missing required claim: ${c}`);
       }
     }

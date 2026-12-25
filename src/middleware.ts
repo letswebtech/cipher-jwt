@@ -1,4 +1,4 @@
-import { verify } from './jwt';
+import { verifyAsync } from './jwt';
 
 export interface JwtMiddlewareOptions {
   secret?: any;
@@ -8,14 +8,14 @@ export interface JwtMiddlewareOptions {
 }
 
 export function expressJwt(options: JwtMiddlewareOptions = {}) {
-  return function (req: any, res: any, next: any) {
+  return async function (req: any, res: any, next: any) {
     try {
       const auth = req.headers && req.headers.authorization;
       if (!auth) throw new Error('No authorization header');
       const parts = String(auth).split(' ');
       if (parts.length !== 2 || parts[0].toLowerCase() !== 'bearer') throw new Error('Bad authorization header');
       const token = parts[1];
-      const payload = verify(token, options.secret, { ...options });
+      const payload = await verifyAsync(token, options.secret, { ...options });
       req.user = payload;
       (req as any).jwtToken = token;
       next();

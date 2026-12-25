@@ -6,6 +6,8 @@ const args = process.argv.slice(2);
 const type = (args[0] || 'rsa').toLowerCase();
 const out = args[1] || '.';
 
+try { fs.mkdirSync(out, { recursive: true }); } catch (e) { /* ignore */ }
+
 function write(name, data) {
   fs.writeFileSync(`${out}/${name}`, data);
   console.log('wrote', `${out}/${name}`);

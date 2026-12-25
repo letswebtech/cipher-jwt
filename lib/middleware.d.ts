@@ -4,4 +4,4 @@ export interface JwtMiddlewareOptions {
     algorithms?: string[];
     [key: string]: any;
 }
-export declare function expressJwt(options?: JwtMiddlewareOptions): (req: any, res: any, next: any) => void;
+export declare function expressJwt(options?: JwtMiddlewareOptions): (req: any, res: any, next: any) => Promise<void>;
