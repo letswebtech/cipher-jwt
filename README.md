@@ -1,5 +1,9 @@
 # cipher-jwt
 
+[![npm version](https://img.shields.io/npm/v/cipher-jwt.svg)](https://www.npmjs.com/package/cipher-jwt)
+[![downloads](https://img.shields.io/npm/dm/cipher-jwt.svg)](https://www.npmjs.com/package/cipher-jwt)
+[![license](https://img.shields.io/npm/l/cipher-jwt.svg)](https://www.npmjs.com/package/cipher-jwt)
+
 A zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types.
 
 Inspired by [Tymon's jwt-auth](https://github.com/tymondesigns/jwt-auth).
